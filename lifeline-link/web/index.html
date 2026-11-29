@@ -1,0 +1,673 @@
+<title>Lifeline Link</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dispatch console — scenario rail | incident: playback, area map + crew verdict cards, selected-crew evidence, timeline, signals. Hi-vis check band = ambulance livery. */
+:root {
+  --bg: #f3f6f5; --surface: #ffffff; --surface-2: #e9efed; --line: #d3ddd9; --map: #eef3f1; --grid: #dbe4e0;
+  --fg: #13201c; --muted: #56655f; --accent: #0b6e4f; --accent-fg: #ffffff;
+  --hv-yellow: #e9c21f; --hv-green: #1f7a4d;
+  --v-ok: #5e7d70; --v-quiet: #2b67ad; --v-network: #6a4cb4; --v-device: #a8701a;
+  --v-review: #c0561b; --v-attn: #c0302a; --v-urgent: #8c1717; --base-off: #c9d3cf;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1513; --surface: #16201d; --surface-2: #1d2925; --line: #2b3a35; --map: #131c19; --grid: #22302b;
+  --fg: #e4ece9; --muted: #96a8a1; --accent: #3dbb8b; --accent-fg: #06120d;
+  --v-ok: #7fa294; --v-quiet: #5d9be0; --v-network: #9d84e6; --v-device: #d9a24a;
+  --v-review: #e88349; --v-attn: #f0605a; --v-urgent: #ff8f8f; --base-off: #33433e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1513; --surface: #16201d; --surface-2: #1d2925; --line: #2b3a35; --map: #131c19; --grid: #22302b;
+  --fg: #e4ece9; --muted: #96a8a1; --accent: #3dbb8b; --accent-fg: #06120d;
+  --v-ok: #7fa294; --v-quiet: #5d9be0; --v-network: #9d84e6; --v-device: #d9a24a;
+  --v-review: #e88349; --v-attn: #f0605a; --v-urgent: #ff8f8f; --base-off: #33433e; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45; }
+.checks { height: 12px; background: repeating-conic-gradient(var(--hv-yellow) 0 25%, var(--hv-green) 0 50%) 0 0 / 12px 12px; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1360px; margin: 0 auto; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: .01em; margin: 0; line-height: 1; }
+h1 small { display: block; font-family: var(--body); font-weight: 500; font-size: .8rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; }
+.sim-chip { font-family: var(--mono); font-size: .72rem; color: var(--muted); border: 1px dashed var(--line); padding: 4px 8px; border-radius: 999px; }
+nav.tabs { margin-left: auto; display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
+nav.tabs a { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .03em; text-decoration: none; color: var(--muted); padding: 6px 14px; border-radius: 999px; }
+nav.tabs a[aria-current="page"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main .wrap { padding-block: 8px 48px; }
+.console { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 24px; align-items: start; }
+.label { font-family: var(--display); font-weight: 600; font-size: .82rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+
+.rail { display: flex; flex-direction: column; gap: 4px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.rail button { all: unset; cursor: pointer; display: grid; gap: 1px; padding: 9px 12px; border-radius: 8px; }
+.rail button:hover { background: var(--surface-2); }
+.rail button[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.rail .nm { font-weight: 600; }
+.rail .tr { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+.rail button:focus-visible { outline: 2px solid var(--accent); }
+
+.incident { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.inc-head { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.inc-head h2 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; color: var(--muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+.desc { margin: 4px 0 0; max-width: 72ch; }
+.truth { font-family: var(--mono); font-size: .75rem; padding: 2px 8px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
+
+.controls { display: grid; gap: 12px; }
+.apis { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.apis button { font: 500 .85rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.apis button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.player { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.player .play { font: 600 .9rem var(--body); background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; min-width: 5.5rem; }
+.player input[type=range] { flex: 1 1 220px; accent-color: var(--accent); min-width: 0; }
+.clock { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .95rem; }
+.clock span { color: var(--muted); }
+.player select { font: 500 .85rem var(--body); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+
+/* map + crew cards */
+.board { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.mapbox { background: var(--map); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.mapbox svg { display: block; width: 100%; height: auto; }
+.mapbox text { font-family: var(--body); fill: var(--muted); }
+.mapbox .crew-label { font-family: var(--mono); font-size: 12px; fill: var(--fg); font-weight: 500; }
+.mapbox .crew { cursor: pointer; }
+.mapbox .crew:focus-visible { outline: none; }
+.mapbox .crew:focus-visible .ring, .mapbox .crew.sel .ring { stroke: var(--fg); stroke-width: 2.5; }
+.halo { animation: halo 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes halo { from { opacity: .45; transform: scale(.6); } to { opacity: 0; transform: scale(1.5); } }
+.mapnote { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
+.crews { display: grid; gap: 8px; }
+.ccard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; display: grid; gap: 6px; cursor: pointer; }
+.ccard.sel { box-shadow: inset 0 0 0 2px var(--fg); border-color: var(--fg); }
+.ccard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ccard .id { font-family: var(--mono); font-weight: 500; }
+.ccard .sub { font-size: .75rem; color: var(--muted); }
+.ccard .act { font-size: .82rem; }
+.radio { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; color: var(--muted); }
+.radio button { font: 600 .78rem var(--body); border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); border-radius: 6px; padding: 4px 9px; cursor: pointer; }
+.radio button.no { border-color: var(--v-attn); color: var(--v-attn); background: transparent; }
+.radio button.clear { background: transparent; border-color: transparent; color: var(--muted); text-decoration: underline; padding-inline: 4px; }
+
+.pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; color: var(--vc); }
+.pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--vc); }
+.pill.urgent { background: var(--vc); color: var(--surface); padding: 1px 10px; border-radius: 6px; }
+.pill.urgent::before { background: var(--surface); }
+.pill.big { font-size: 1.35rem; }
+.pill.big::before { width: 12px; height: 12px; }
+
+.verdict-row { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
+.vline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.conf { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+.conf .bar { width: 90px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.conf .bar i { display: block; height: 100%; background: var(--vc); }
+.conf b { font-family: var(--mono); font-weight: 500; color: var(--fg); }
+.action { font-weight: 600; margin: 10px 0 2px; }
+.evh { margin: 12px 0 0; }
+.reasons { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.reasons li::marker { color: var(--muted); }
+.alerts { margin-top: 10px; font-size: .85rem; color: var(--v-review); }
+.deadline { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.base .state { font-family: var(--display); font-weight: 700; font-size: 1.2rem; text-transform: uppercase; margin: 4px 0; }
+.base p { margin: 0; font-size: .85rem; color: var(--muted); }
+
+.agent-row { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 14px; align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+.steps li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 2px 8px; counter-increment: st; }
+.steps li::before { content: counter(st); grid-row: span 3; font-family: var(--mono); font-size: .75rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; }
+.steps .tl { font-family: var(--mono); font-size: .76rem; }
+.steps .why { font-size: .8rem; color: var(--muted); }
+.props { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.props li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: .66rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.ap { border-color: var(--v-review); color: var(--v-review); }
+.draft { margin: 6px 0 0; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; font-size: .9rem; }
+.guard { margin: 10px 0 0; font-size: .76rem; color: var(--muted); }
+.phone { border: 2px solid var(--fg); border-radius: 26px; padding: 10px 12px 16px; background: var(--surface); display: grid; gap: 8px; align-content: start; min-height: 17rem; }
+.phone .bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+.phone .ttl { font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; color: var(--pc); }
+.phone.duress { border-color: var(--v-attn); }
+.phone p { margin: 0; font-size: .85rem; }
+.phone ul { margin: 0; padding-left: 1.1em; font-size: .78rem; color: var(--muted); display: grid; gap: 2px; }
+.phone .ack { font: 600 .8rem var(--body); border-radius: 8px; padding: 7px 10px; text-align: center; background: var(--accent); color: var(--accent-fg); }
+.phone .ack.no { background: transparent; color: var(--v-review); border: 1px solid var(--v-review); }
+.phone .sub { font-family: var(--display); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.strip { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.strip .rl { font-size: .78rem; color: var(--muted); text-align: right; }
+.cells { position: relative; display: flex; height: 22px; border-radius: 4px; overflow: hidden; cursor: pointer; }
+.cells i { flex: 1; }
+.cells .cur { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--fg); pointer-events: none; }
+.cells .zero { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--fg); opacity: .45; pointer-events: none; }
+.axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--vc); }
+.outcome { font-size: .9rem; }
+.outcome b { font-family: var(--mono); font-weight: 500; }
+
+.signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 10px; }
+.sig { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.sig .h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.sig .n { font-family: var(--display); font-weight: 600; font-size: 1.02rem; letter-spacing: .02em; }
+.src { font-family: var(--mono); font-size: .64rem; color: var(--muted); white-space: nowrap; }
+.sig .v { display: flex; gap: 8px; align-items: baseline; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; transform: translateY(-1px); background: var(--dc); }
+.sig .d { font-size: .82rem; color: var(--muted); }
+.sig.off { background: transparent; border-style: dashed; }
+.sig.off .v { color: var(--muted); }
+.note { font-size: .88rem; color: var(--muted); margin: 0; }
+
+.eval { display: grid; gap: 28px; max-width: 980px; }
+.eval h2 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; margin: 0 0 4px; }
+.eval h3 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0 0 8px; }
+.eval p { margin: 0; max-width: 70ch; color: var(--muted); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-weight: 600; letter-spacing: .04em; color: var(--muted); font-size: .85rem; text-transform: uppercase; }
+td.num, th.num { text-align: right; }
+tr.hl td { font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.kpi .big { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.05; }
+.kpi .big span { font-size: 1rem; color: var(--muted); font-weight: 600; }
+.kpi .cap { font-size: .82rem; color: var(--muted); }
+
+.loading { padding: 48px 0; color: var(--muted); }
+footer .wrap { padding-block: 0 32px; font-size: .78rem; color: var(--muted); }
+
+@media (max-width: 1100px) { .board { grid-template-columns: minmax(0, 1fr); } .crews { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); } }
+@media (max-width: 860px) {
+  .console { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .rail button { flex: none; }
+  .verdict-row { grid-template-columns: minmax(0, 1fr); }
+  .agent-row { grid-template-columns: minmax(0, 1fr); }
+  .phone { max-width: 20rem; }
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .strip .rl { text-align: left; }
+  nav.tabs { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .halo { animation: none; opacity: .25; } }
+</style>
+
+<div class="checks" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <h1>Lifeline Link<small>Silent-crew triage for ambulance dispatch</small></h1>
+    <span class="sim-chip">All crews and network events simulated · Penrith NSW 2750</span>
+    <nav class="tabs" aria-label="Views">
+      <a href="#console" data-view="console">Console</a>
+      <a href="#evaluation" data-view="evaluation">Evaluation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="loading" class="loading">Loading simulator runs…</div>
+
+    <section id="view-console" class="console" hidden>
+      <div>
+        <p class="label">Scenarios</p>
+        <div class="rail" id="rail" role="group" aria-label="Scenarios"></div>
+      </div>
+
+      <div class="incident">
+        <div>
+          <div class="inc-head">
+            <h2 id="inc-title">Known blackspot</h2>
+            <div class="meta" id="inc-meta"></div>
+          </div>
+          <p class="desc" id="inc-desc"></p>
+        </div>
+
+        <div class="controls">
+          <div>
+            <p class="label">Telstra APIs in use</p>
+            <div class="apis" id="apis" role="group" aria-label="Switch an API off"></div>
+          </div>
+          <div class="player">
+            <button id="play" class="play" type="button">Play</button>
+            <label class="clock" for="scrub" id="clock"></label>
+            <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Incident time">
+            <select id="speed" aria-label="Playback speed">
+              <option value="700">1×</option>
+              <option value="250" selected>3×</option>
+              <option value="80">8×</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="board">
+          <div class="mapbox">
+            <svg id="map" viewBox="0 0 640 430" role="img" aria-label="Area plan of crews, coverage gaps and scene"></svg>
+            <div class="mapnote" id="mapnote"></div>
+          </div>
+          <div>
+            <p class="label">Crews on the board</p>
+            <div class="crews" id="crews"></div>
+          </div>
+        </div>
+
+        <div class="verdict-row">
+          <div class="card" id="verdict"></div>
+          <div class="card base" id="baseline"></div>
+        </div>
+
+        <div class="agent-row" id="agent-row">
+          <div class="card" id="agent"></div>
+          <div>
+            <p class="label" id="phone-label">Crew phone</p>
+            <div class="phone" id="phone"></div>
+          </div>
+        </div>
+
+        <div class="strip">
+          <span class="rl" id="strip-ours-l">Lifeline Link</span>
+          <div class="cells" id="cells-ours" title="Click to jump"></div>
+          <span class="rl">30-min check-in</span>
+          <div class="cells" id="cells-base" title="Click to jump"></div>
+          <span></span>
+          <div class="axis" id="axis"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="outcome" id="outcome"></div>
+
+        <div>
+          <p class="label" id="sig-label">Signals behind this verdict</p>
+          <div class="signals" id="signals"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-evaluation" class="eval" hidden></section>
+  </div>
+</main>
+<footer><div class="wrap">Every verdict on this page was produced by the Lifeline Link Python code and replayed here, including the outcome of each radio-check answer and crew call-in. Telstra API responses come from the simulator in the same shapes the TDev sandbox returns.</div></footer>
+
+<script>
+(() => {
+  const VERDICT_VAR = { ok: "--v-ok", expected_quiet: "--v-quiet", network_event: "--v-network",
+    device_or_bearer: "--v-device", review: "--v-review", needs_attention: "--v-attn", urgent: "--v-urgent" };
+  const TRUTH = { DEAD_ZONE: "Blackspot", INDOOR: "Indoors on scene", NETWORK_OUTAGE: "Area outage",
+    DEVICE_FAULT: "Device fault", CARRIER_FAILOVER: "Carrier failover", INCIDENT: "Unexplained incident",
+    DURESS_IN_GAP: "Duress in blackspot", DURESS_INDOOR: "Duress indoors", APP_FAULT: "MDT software frozen" };
+  if (typeof Number.isInteger !== "function") Number.isInteger = v => Math.floor(v) === v;
+  const APIS = [["all", "All four on"], ["availability", "No Network Availability"],
+    ["loss_of_connectivity", "No Loss of Connectivity"], ["location_retrieval", "No Location Retrieval"],
+    ["location_verification", "No Location Verification"]];
+  const AV = { none_listed: "No outage listed", planned_upcoming: "Planned outage upcoming",
+    current_planned: "Current planned outage", current_unplanned: "Current unplanned outage", unknown: "Status unknown" };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const vc = v => `var(${VERDICT_VAR[v]})`;
+  const pretty = s => s.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+
+  let D, sc, api = "all", idx = 0, timer = null, sel = null, radio = {};
+
+  const age = s => s == null ? "—" : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min`;
+  const run = () => sc.runs[api];
+
+  // Assessment for a crew at a tick, honouring any radio-check result the dispatcher entered.
+  // A "called in OK" entry holds for 30 minutes (60 ticks of 30 s), then the normal rules resume.
+  const HOLD_TICKS = 60;
+  function variant(cid, i) { const r = radio[cid]; if (!r || i < r.tick) return 0;
+    if (r.res === "called_in") return i < r.tick + HOLD_TICKS ? 3 : 0;
+    return r.res === "answered" ? 1 : 2; }
+  function assess(cid, i) {
+    const rows = run().crews[cid].a[i];
+    const k = variant(cid, i);
+    const [vi, c, dl, rs, al, dt] = D.assessments[rows[k]];
+    return { v: D.verdicts[vi], c, dl: dl || null, r: rs.map(x => D.strings[x]), a: al.map(x => D.strings[x]), d: dt || null };
+  }
+  const escalated = v => v === "urgent" || v === "needs_attention";
+
+  function boot(data) {
+    D = data;
+    $("loading").hidden = true;
+    $("rail").innerHTML = D.scenarios.map((s, i) =>
+      `<button type="button" data-i="${i}" aria-pressed="false"><span class="nm">${esc(pretty(s.name))}</span><span class="tr">${esc(TRUTH[s.truth] || s.truth)}</span></button>`).join("");
+    $("rail").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+    $("apis").innerHTML = APIS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === api}">${l}</button>`).join("");
+    $("apis").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; api = b.dataset.k;
+      [...$("apis").children].forEach(x => x.setAttribute("aria-pressed", x.dataset.k === api)); redraw(); });
+    $("legend").innerHTML = Object.keys(VERDICT_VAR).map(v => `<span style="--vc:${vc(v)}"><i></i>${esc(D.labels[v])}</span>`).join("")
+      + `<span style="--vc:var(--v-attn)"><i></i>Check-in timer escalated</span>`;
+    $("scrub").addEventListener("input", e => { stop(); idx = +e.target.value; show(); });
+    $("play").addEventListener("click", () => timer ? stop() : play());
+    $("speed").addEventListener("change", () => { if (timer) { stop(); play(); } });
+    for (const id of ["cells-ours", "cells-base"]) $(id).addEventListener("click", e => {
+      const r = e.currentTarget.getBoundingClientRect(); const n = run().t.length;
+      stop(); idx = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n))); show(); });
+    $("crews").addEventListener("click", e => {
+      const card = e.target.closest(".ccard"); if (!card) return;
+      const btn = e.target.closest("button[data-radio]");
+      if (btn) {
+        const cid = card.dataset.cid, res = btn.dataset.radio;
+        if (res === "clear") delete radio[cid]; else radio[cid] = { tick: idx, res, at: run().t[idx] };
+        sel = cid; redraw(); return;
+      }
+      select(card.dataset.cid);
+    });
+    $("map").addEventListener("click", e => { const g = e.target.closest(".crew"); if (g) select(g.dataset.cid); });
+    $("map").addEventListener("keydown", e => { const g = e.target.closest(".crew");
+      if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(g.dataset.cid); } });
+    buildEval();
+    pick(0);
+    route();
+    window.addEventListener("hashchange", route);
+  }
+
+  function route() {
+    const v = location.hash === "#evaluation" ? "evaluation" : "console";
+    $("view-console").hidden = v !== "console";
+    $("view-evaluation").hidden = v !== "evaluation";
+    document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.view === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (v !== "console") stop();
+  }
+
+  function pick(i) {
+    stop();
+    sc = D.scenarios[i];
+    radio = {};
+    sel = sc.crew;
+    [...$("rail").children].forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    $("inc-title").textContent = pretty(sc.name);
+    $("inc-meta").innerHTML = [["Incident crew", sc.crew], ["Job", pretty(sc.job)], ["Stage", pretty(sc.stage)],
+      ["Silence starts", sc.silence]].map(([k, v]) => `<span>${k} <b>${esc(v)}</b></span>`).join("")
+      + `<span class="truth">Ground truth: ${esc(TRUTH[sc.truth] || sc.truth)}</span>`;
+    $("inc-desc").textContent = sc.description;
+    $("scrub").max = run().t.length - 1;
+    idx = Math.max(0, run().m.findIndex(x => x >= 3));   // open in a working state: 3 min into the silence
+    redraw();
+  }
+
+  function select(cid) { sel = cid; redraw(); }
+  function redraw() { drawStrips(); show(); }
+
+  function drawStrips() {
+    const R = run(), n = R.t.length, cs = R.crews[sel];
+    const z = R.m.findIndex(x => x >= 0) / n * 100;
+    $("strip-ours-l").textContent = `Lifeline Link · ${sel}`;
+    $("cells-ours").innerHTML = R.t.map((_, i) => `<i style="background:${vc(assess(sel, i).v)}"></i>`).join("")
+      + `<span class="zero" style="left:${z}%"></span><span class="cur" id="cur-o"></span>`;
+    $("cells-base").innerHTML = [...cs.b].map(b => `<i style="background:${b === "1" ? "var(--v-attn)" : "var(--base-off)"}"></i>`).join("")
+      + `<span class="zero" style="left:${z}%"></span><span class="cur" id="cur-b"></span>`;
+    const marks = [0, Math.floor(n / 2), n - 1];
+    $("axis").innerHTML = marks.map(i => `<span>${R.t[i].slice(0, 5)} (${R.m[i] > 0 ? "+" : ""}${R.m[i]}m)</span>`).join("");
+    const z0 = R.m.findIndex(x => x >= 0);
+    let ours = null, base = null;
+    for (let i = z0; i < n; i++) {
+      if (!ours && escalated(assess(sel, i).v)) ours = R.t[i];
+      if (!base && cs.b[i] === "1") base = R.t[i];
+    }
+    $("outcome").innerHTML = `${esc(sel)}: Lifeline Link escalated <b>${ours || "no"}</b> · 30-min check-in escalated <b>${base || "no"}</b>`
+      + (sc.duress && sel === sc.crew ? ` · Duress pressed <b>${sc.duress}</b>` : "")
+      + (radio[sel] ? (radio[sel].res === "called_in" ? ` · Crew called in OK at <b>${radio[sel].at}</b>` : ` · Radio check <b>${radio[sel].res.replace("_", " ")}</b> at <b>${radio[sel].at}</b>`) : "");
+  }
+
+  function show() {
+    const R = run(), n = R.t.length;
+    $("scrub").value = idx;
+    $("clock").innerHTML = `${R.t[idx]} <span>${R.m[idx] > 0 ? "+" : ""}${R.m[idx].toFixed(1)} min</span>`;
+    const left = ((idx + 0.5) / n * 100) + "%";
+    $("cur-o").style.left = left; $("cur-b").style.left = left;
+    drawMap();
+    drawCrews();
+    drawDetail();
+  }
+
+  // ---------- area plan (no map tiles: drawn from the simulator's coordinates)
+  function drawMap() {
+    const G = sc.geo, s = run().sig[idx], W = 640, H = 430, PAD = 46;
+    const lat0 = G.centre[0], lon0 = G.centre[1], kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+    const xy = (lat, lon) => [(lon - lon0) * kx, -(lat - lat0) * ky];
+    const pts = [];
+    G.crews.forEach(c => pts.push([...xy(c.lat, c.lon), 250]));
+    G.gaps.forEach(g => pts.push([...xy(g.lat, g.lon), g.r]));
+    if (G.scene) pts.push([...xy(G.scene.lat, G.scene.lon), G.scene.r]);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    pts.forEach(([x, y, r]) => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); });
+    const k = Math.min((W - 2 * PAD) / (x1 - x0), (H - 2 * PAD) / (y1 - y0));
+    const ox = (W - (x1 - x0) * k) / 2 - x0 * k, oy = (H - (y1 - y0) * k) / 2 - y0 * k;
+    const P = (lat, lon) => { const [x, y] = xy(lat, lon); return [ox + x * k, oy + y * k]; };
+    const out = [];
+    // 1 km grid
+    const step = 1000 * k;
+    for (let gx = ((ox % step) + step) % step; gx < W; gx += step) out.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`);
+    for (let gy = ((oy % step) + step) % step; gy < H; gy += step) out.push(`<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="var(--grid)" stroke-width="1"/>`);
+    const outage = s.av !== "off" && s.av.status.startsWith("current");
+    if (outage) {
+      out.push(`<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--v-network)" stroke-width="2" opacity=".35"/></pattern></defs>`);
+      out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#hatch)"/>`);
+      out.push(`<text x="14" y="${H - 14}" font-size="13" style="fill:var(--v-network);font-weight:600">Telstra lists a current outage across ${esc(sc.suburb)}</text>`);
+    }
+    out.push(`<text x="14" y="24" font-size="13" style="font-weight:600;fill:var(--fg)">${esc(sc.suburb)}</text>`);
+    G.gaps.forEach(g => { const [x, y] = P(g.lat, g.lon), r = g.r * k;
+      out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--v-quiet)" fill-opacity=".08" stroke="var(--v-quiet)" stroke-width="1.5" stroke-dasharray="${g.learned ? "2 4" : "6 5"}"/>`);
+      out.push(`<text x="${x}" y="${y - r - 6}" text-anchor="middle" font-size="12" style="fill:var(--v-quiet)">${g.learned ? `Learned gap ${esc(g.id)} · from ${g.learned} crew silences` : `Known gap ${esc(g.id)} · ~${g.exp} min`}</text>`); });
+    (G.silences || []).forEach(sl => { const [x, y] = P(sl.lat, sl.lon);
+      out.push(`<path d="M${x - 4} ${y - 4} L${x + 4} ${y + 4} M${x + 4} ${y - 4} L${x - 4} ${y + 4}" stroke="var(--v-quiet)" stroke-width="2"/>`); });
+    if (G.scene) { const [x, y] = P(G.scene.lat, G.scene.lon), r = G.scene.r * k;
+      out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--fg)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 4"/>`);
+      out.push(`<text x="${x}" y="${y + r + 15}" text-anchor="middle" font-size="12">Scene area (600 m)</text>`); }
+    if (s.lr !== "off" && s.lr.ok) { const [x, y] = P(s.lr.lat, s.lr.lon), r = s.lr.r * k;
+      out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--accent)" fill-opacity=".10" stroke="var(--accent)" stroke-width="1.2"/>`);
+      out.push(`<text x="${x + r + 4}" y="${y + 4}" font-size="11" style="fill:var(--accent)">${esc(sc.crew)} network fix ±${s.lr.r} m</text>`); }
+    if (s.gps) { const [gx, gy] = P(s.gps.lat, s.gps.lon);
+      if (s.lr !== "off" && s.lr.ok) { const [nx, ny] = P(s.lr.lat, s.lr.lon);
+        if (Math.hypot(nx - gx, ny - gy) > 14) out.push(`<line x1="${gx}" y1="${gy}" x2="${nx}" y2="${ny}" stroke="var(--fg)" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 4"/>`); }
+      out.push(`<rect x="${gx - 5}" y="${gy - 5}" width="10" height="10" transform="rotate(45 ${gx} ${gy})" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>`);
+      out.push(`<text x="${gx + 10}" y="${gy + 18}" font-size="11" style="fill:var(--fg)">Last GPS · ${age(s.gps.age)} old</text>`); }
+    G.crews.forEach(c => { const [x, y] = P(c.lat, c.lon), a = assess(c.id, idx), col = vc(a.v), isSel = c.id === sel;
+      out.push(`<g class="crew${isSel ? " sel" : ""}" data-cid="${c.id}" tabindex="0" role="button" aria-label="${c.id}: ${esc(D.labels[a.v])}">`
+        + (escalated(a.v) ? `<circle class="halo" cx="${x}" cy="${y}" r="20" fill="${col}"/>` : "")
+        + `<circle class="ring" cx="${x}" cy="${y}" r="10" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`
+        + (c.focal ? `<circle cx="${x}" cy="${y}" r="3" fill="var(--surface)"/>` : "")
+        + `<text class="crew-label" x="${x + 14}" y="${y - 10}">${c.id}</text></g>`); });
+    // scale bar
+    out.push(`<g transform="translate(${W - 14 - step},${H - 22})"><line x1="0" y1="0" x2="${step}" y2="0" stroke="var(--fg)" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4" stroke="var(--fg)" stroke-width="2"/><line x1="${step}" y1="-4" x2="${step}" y2="4" stroke="var(--fg)" stroke-width="2"/><text x="${step / 2}" y="-8" text-anchor="middle" font-size="11">1 km</text></g>`);
+    out.push(`<text x="${W - 14}" y="24" text-anchor="end" font-size="12" style="font-weight:600">N ↑</text>`);
+    $("map").innerHTML = out.join("");
+    $("mapnote").innerHTML = `<span>Area plan drawn from simulator coordinates; artifact pages can't load map tiles.</span><span>Crew colour = Lifeline Link verdict · pulsing = escalated · dot = incident crew · ◇ = incident crew's last GPS fix · × = earlier crew silence</span>`;
+  }
+
+  // ---------- crew verdict cards with radio-check buttons
+  function drawCrews() {
+    const G = sc.geo;
+    const order = [...G.crews].sort((a, b) => (b.focal - a.focal) || a.id.localeCompare(b.id));
+    $("crews").innerHTML = order.map(c => {
+      const a = assess(c.id, idx), r = radio[c.id], quiet = a.v !== "ok";
+      const radioRow = r
+        ? `<div class="radio">${r.res === "called_in" ? `Crew called in OK at ${r.at}, held 30 min` : `Radio check: <b>${r.res === "answered" ? "answered" : "no answer"}</b> at ${r.at}`}<button type="button" class="clear" data-radio="clear">Clear</button></div>`
+        : quiet ? `<div class="radio">Radio check<button type="button" data-radio="answered">Answered</button><button type="button" class="no" data-radio="no_answer">No answer</button><button type="button" data-radio="called_in">Crew called in OK</button></div>` : "";
+      return `<div class="ccard${c.id === sel ? " sel" : ""}" data-cid="${c.id}" style="--vc:${vc(a.v)}">
+        <div class="top"><span class="id">${c.id}${c.focal ? " · incident" : ""}${c.single ? " · single officer" : ""}</span><span class="sub">${esc(pretty(c.stage))}</span></div>
+        <span class="pill${a.v === "urgent" ? " urgent" : ""}">${esc(D.labels[a.v])}</span>${a.d ? `<span class="sub">${esc(a.d[0].toUpperCase() + a.d.slice(1))}</span>` : ""}
+        <div class="act">${esc(D.actions[a.v])}${a.dl && !escalated(a.v) ? ` <span class="deadline">· reassess ${a.dl}</span>` : ""}</div>
+        ${radioRow}</div>`;
+    }).join("");
+  }
+
+  // ---------- selected crew: verdict, confidence, evidence; check-in timer; signals
+  function drawDetail() {
+    const a = assess(sel, idx), cs = run().crews[sel], b = cs.b[idx] === "1";
+    const lvl = a.c >= 0.8 ? "high" : a.c >= 0.6 ? "medium" : "low";
+    $("verdict").style.setProperty("--vc", vc(a.v));
+    $("verdict").innerHTML = `
+      <p class="label">${esc(sel)} · Lifeline Link verdict</p>
+      <div class="vline">
+        <span class="pill big${a.v === "urgent" ? " urgent" : ""}">${esc(D.labels[a.v])}${a.d ? " · " + esc(a.d) : ""}</span>
+        <span class="conf">Confidence <b>${Math.round(a.c * 100)}%</b> (${lvl})<span class="bar"><i style="width:${Math.round(a.c * 100)}%"></i></span></span>
+        ${a.dl && !escalated(a.v) ? `<span class="deadline">Reassess at ${a.dl}</span>` : ""}
+      </div>
+      <p class="action">${esc(D.actions[a.v])}</p>
+      <p class="label evh">Evidence</p>
+      <ul class="reasons">${a.r.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${a.a.length ? `<div class="alerts">${a.a.map(esc).join("<br>")}</div>` : ""}
+      ${a.c < 0.6 || a.v === "review" ? `<p class="note" style="margin-top:10px">Low confidence: flagged for a dispatcher to review.</p>` : ""}`;
+    $("baseline").innerHTML = `<p class="label">30-minute check-in timer</p>
+      <div class="state" style="color:${b ? "var(--v-attn)" : "var(--muted)"}">${b ? "Escalated" : "Waiting"}</div>
+      <p>${b ? "No MDT data for 30 minutes, or duress received." : "The service's check-in: escalates after 30 minutes without MDT data, with no idea why the crew went quiet."}</p>`;
+    $("agent-row").hidden = sel !== sc.crew;
+    if (sel === sc.crew) { drawAgent(); drawPhone(); }
+    if (sel === sc.crew) { $("sig-label").textContent = `Signals behind ${sel}'s verdict`; $("signals").innerHTML = signals(run().sig[idx]); }
+    else { $("sig-label").textContent = "Signals"; $("signals").innerHTML = `<p class="note">Detailed signals are recorded for the incident crew, ${esc(sc.crew)}. Select it on the map or in the crew list.</p>`; }
+  }
+
+  // ---------- bounded agent: checks it ran, actions it proposes, message it drafted
+  function drawAgent() {
+    const [steps, props, msg] = D.agents[run().ag[idx][variant(sc.crew, idx)]];
+    const S = D.strings;
+    $("agent").innerHTML = `<p class="label">Investigation agent · ${esc(sc.crew)}</p>
+      ${steps.length ? `<ol class="steps">${steps.map(([t, w, r]) => `<li><span class="tl">${esc(S[t])}</span><span class="why">${esc(S[w])}</span><span>${esc(S[r])}</span></li>`).join("")}</ol>`
+        : `<p class="note">Nothing to investigate: the crew is reporting.</p>`}
+      ${props.length ? `<p class="label evh">Proposed actions</p><ul class="props">${props.map(([a, ap]) => `<li><span>${esc(S[a])}</span><span class="tag${ap ? " ap" : ""}">${ap ? "needs dispatcher approval" : "no approval needed"}</span></li>`).join("")}</ul>` : ""}
+      ${steps.length ? `<p class="label evh">Drafted note</p><p class="draft">${esc(S[msg])}</p>` : ""}
+      <p class="guard">The agent only runs read-only checks from a fixed list, at most five per assessment. It never changes the verdict; the rules do. This replay uses its built-in planner and template; an LLM can be plugged in to choose among the same checks and reword the note.</p>`;
+  }
+
+  // ---------- crew phone (simulated crew app): warning before the gap, job pack, duress status
+  function drawPhone() {
+    const p = D.phones[run().ph[idx]];
+    const col = { ok: "var(--v-ok)", warn: "var(--v-quiet)", nosig: "var(--v-device)", duress: "var(--v-attn)", dead: "var(--muted)", none: "var(--muted)" }[p.k];
+    $("phone-label").textContent = `Crew phone · ${sc.crew} · simulated app`;
+    $("phone").className = "phone" + (p.k === "duress" ? " duress" : "");
+    $("phone").style.setProperty("--pc", col);
+    $("phone").innerHTML = `<div class="bar"><span>${run().t[idx].slice(0, 5)}</span><span>${p.k === "ok" || p.k === "warn" ? "Telstra ▮▮▮" : p.k === "dead" || p.k === "none" ? "—" : "No service"}</span></div>
+      <div class="ttl">${esc(p.title)}</div>
+      ${p.lines.map(l => `<p>${esc(l)}</p>`).join("")}
+      ${p.k === "warn" ? `<div class="ack${p.ack ? "" : " no"}">${p.ack ? "Acknowledged" + (p.exit ? ` · back about ${p.exit}` : "") : "Not acknowledged yet"}</div>` : ""}
+      ${p.pack ? `<span class="sub">Job pack on this phone</span><ul>${p.pack.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}`;
+  }
+
+  function tile(name, src, value, detail, color, off) {
+    return `<div class="sig${off ? " off" : ""}"><div class="h"><span class="n">${name}</span><span class="src">${src}</span></div>
+      <div class="v"><span class="dot" style="--dc:${color}"></span><span>${value}</span></div>${detail ? `<div class="d">${detail}</div>` : ""}</div>`;
+  }
+
+  function signals(s) {
+    const OK = "var(--v-ok)", BAD = "var(--v-attn)", MID = "var(--v-device)", INFO = "var(--v-quiet)", OFF = "var(--base-off)";
+    const out = [];
+    const mdt = s.mdt.bearer === "telstra" ? ["Reporting on Telstra", OK] : s.mdt.bearer === "other" ? ["Reporting on backup carrier", MID] : [`Silent for ${age(s.mdt.age)}`, BAD];
+    out.push(tile("Vehicle MDT", "telemetry · sim", mdt[0], "Heartbeat every 30 s on any carrier, with GPS", mdt[1]));
+    out.push(s.gps ? tile("Device GPS", "telemetry · sim", `±${s.gps.acc} m, ${age(s.gps.age)} old`, esc(s.best), s.gps.age > 300 ? MID : OK)
+      : tile("Device GPS", "telemetry · sim", "No GPS yet", esc(s.best), OFF));
+    if (s.phone) { const ok = s.phone.age != null && s.phone.age <= 90;
+      out.push(tile("Crew phone", "telemetry · sim", ok ? "Reporting" : `Silent for ${age(s.phone.age)}`, "Carried by the crew, goes indoors with them", ok ? OK : BAD)); }
+    if (s.loc === "off") out.push(tile("Loss of Connectivity", "Telstra API", "Switched off", "No network-side drop events or peer comparison", OFF, true));
+    else { const lost = [s.loc.mdt && `MDT SIM lost ${s.loc.mdt}`, s.loc.phone && `Phone SIM lost ${s.loc.phone}`].filter(Boolean);
+      out.push(tile("Loss of Connectivity", "Telstra API · sim", lost.length ? lost.join(" · ") : "No loss events",
+        s.loc.peers ? `${s.loc.peers} other crews in this suburb dropped at the same time` : "No other crews in this suburb affected", lost.length ? MID : OK)); }
+    if (s.av === "off") out.push(tile("Network Availability", "Telstra API", "Switched off", "No outage feed", OFF, true));
+    else { const cur = s.av.status.startsWith("current"); const o = s.av.out[0];
+      out.push(tile("Network Availability", "Telstra API · sim", AV[s.av.status] || s.av.status,
+        o ? `${o.tech} ${o.planned ? "planned" : "unplanned"}, ${o.start}–${o.end}` : "The feed can lag, so this is not proof the network is fine", cur ? MID : s.av.status === "none_listed" ? OK : INFO)); }
+    if (s.lr === "off") out.push(tile("Location Retrieval", "Telstra API", "Switched off", "No network-side position", OFF, true));
+    else out.push(s.lr.ok ? tile("Location Retrieval", "Telstra API · sim", `±${s.lr.r} m`, `Last network fix ${age(s.lr.age)} old`, s.lr.age > 300 ? MID : OK)
+      : tile("Location Retrieval", "Telstra API · sim", "Location unavailable", esc(s.lr.code), MID));
+    if (s.lv === "off") out.push(tile("Location Verification", "Telstra API", "Switched off", "Scene check not available", OFF, true));
+    else if (s.lv === "na") out.push(tile("Location Verification", "Telstra API · sim", "Not on scene", "Only checked against a scene address", OFF));
+    else { const m = { TRUE: ["Within scene area", OK], FALSE: ["Outside scene area", BAD], PARTIAL: [`Partly in scene area (${s.lv.m}%)`, MID], UNKNOWN: [`Unknown${s.lv.code ? " (" + esc(s.lv.code) + ")" : ""}`, MID] }[s.lv.v];
+      out.push(tile("Location Verification", "Telstra API · sim", m[0], "600 m around the scene address", m[1])); }
+    out.push(s.gap && s.gap.learned ? tile("Coverage layer", "ours · sim", `In learned gap ${esc(s.gap.id)}`, `Learned from ${s.gap.learned} earlier crew silences · typically ~${s.gap.exp} min`, INFO) : s.gap ? tile("Coverage layer", "ours · sim", `In ${esc(s.gap.id)}`, `${s.exit ? `Expected out at ${s.exit} (route and speed)` : `Typically ~${s.gap.exp} min, no route on file`} · ${s.gap.ack ? "crew acknowledged the warning" : "warning not acknowledged"}`, INFO)
+      : tile("Coverage layer", "ours · sim", "No known gap here", "Learned from crew device logs", OK));
+    const r = radio[sc.crew] && idx >= radio[sc.crew].tick ? radio[sc.crew] : null;
+    const PATH = { direct: "Sent straight away", queued: "Queued until signal returned", relay: "Relayed to the vehicle MDT over Bluetooth/Wi-Fi", satellite: "Sent by satellite text", gwn_radio: "Radio emergency button over GWN" };
+    out.push(s.duress ? tile("Duress", "crew app · sim", `Pressed ${s.duress.p} on the ${{ phone: "phone", mdt: "MDT", radio: "radio" }[s.duress.dev] || "device"}`, `${PATH[s.duress.path] || ""}, received ${s.duress.d} · overrides every other signal`, BAD)
+      : tile("Duress", "crew app · sim", "None", "Queued and sent on any connection", OK));
+    const called = r && r.res === "called_in";
+    out.push(tile(called ? "Crew call-in" : "Radio check", "dispatcher", r ? (called ? (idx < r.tick + HOLD_TICKS ? "Crew called in OK" : "Call-in hold ended") : r.res === "answered" ? "Answered" : "No answer") : "Not done",
+      r ? `Entered at ${r.at}` : "Use the buttons on the crew card", r ? (r.res === "no_answer" ? BAD : OK) : OFF, !r));
+    return out.join("");
+  }
+
+  function play() {
+    if (idx >= run().t.length - 1) idx = 0;
+    $("play").textContent = "Pause";
+    timer = setInterval(() => { if (idx >= run().t.length - 1) return stop(); idx++; show(); }, +$("speed").value);
+  }
+  function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+
+  function buildEval() {
+    const E = D.evaluation, el = $("view-evaluation");
+    if (!E) { el.innerHTML = "<p>No evaluation results in this build.</p>"; return; }
+    const f = E.full, o = f.ours, b = f.baseline, fmt = v => v == null ? "—" : typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(1)) : v;
+    const pct = v => v == null ? "—" : Math.round(v * 100) + "%";
+    const names = { availability: "Network Availability", loss_of_connectivity: "Loss of Connectivity", location_retrieval: "Location Retrieval", location_verification: "Location Verification" };
+    el.innerHTML = `
+      <div><h2>Simulated evaluation</h2>
+        <p>${f.n} incidents with random noise (seed 42): blackspots longer or shorter than the coverage layer expects, unknown blackspots, missed acknowledgements, outage listings that lag, missing network locations. Each has a known true cause. Compared with the service's 30-minute check-in timer. These are simulator results, not field results.</p></div>
+      <div class="kpis">
+        <div class="kpi"><div class="big">${fmt(o.time_to_escalate_min_median)} <span>vs ${fmt(b.time_to_escalate_min_median)} min</span></div><div class="cap">Median time to escalate a real emergency, Lifeline Link vs 30-min check-in</div></div>
+        <div class="kpi"><div class="big">${fmt(o.false_escalations_per_100_non_emergency)} <span>vs ${fmt(b.false_escalations_per_100_non_emergency)}</span></div><div class="cap">False alarms per 100 non-emergency silences</div></div>
+        <div class="kpi"><div class="big">${o.missed_emergencies} <span>of ${o.emergencies}</span></div><div class="cap">Emergencies missed (check-in timer: ${b.missed_emergencies})</div></div>
+        <div class="kpi"><div class="big">${pct(f.early_accuracy)}</div><div class="cap">Correct cause 3 minutes after the silence starts</div></div>
+      </div>
+      ${D.seeds ? `<div><h3>Across three random sets of incidents</h3>
+        <p style="margin-bottom:8px">The same simulation re-run on seeds ${D.seeds.seeds.join(", ")}, each a different random set of ${f.n} incidents. Mean, with the lowest and highest seed.</p>
+        <div class="tbl"><table><thead><tr><th>Measure</th><th class="num">Mean</th><th class="num">Range</th></tr></thead><tbody>
+        ${D.seeds.rows.map(r => { const fm = v => v == null ? "—" : r.kind === "pct" ? Math.round(v * 100) + "%" : r.kind === "int" ? Math.round(v) : v.toFixed(1);
+          return `<tr><td>${esc(r.metric)}</td><td class="num">${fm(r.mean)}</td><td class="num">${fm(r.min)}–${fm(r.max)}</td></tr>`; }).join("")}
+        </tbody></table></div></div>` : ""}
+      ${D.sensitivity ? `<div><h3>What if our assumptions are wrong?</h3>
+        <p style="margin-bottom:8px">One assumption changed at a time, same incidents, mean of seeds ${D.sensitivity.seeds.join(", ")}.</p>
+        <div class="tbl"><table><thead><tr><th>Assumption</th><th>Setting</th><th class="num">False alarms /100</th><th class="num">Check-in</th><th class="num">Median to escalate</th><th class="num">Check-in</th><th class="num">Slowest 10%</th><th class="num">Check-in</th></tr></thead><tbody>
+        ${D.sensitivity.rows.map(r => `<tr${r.group.startsWith("Baseline") ? ' class="hl"' : ""}><td>${esc(r.group)}</td><td>${esc(r.group.startsWith("Baseline") ? "As used elsewhere on this page" : r.setting)}</td><td class="num">${fmt(r.fa_ours)}</td><td class="num">${fmt(r.fa_timer)}</td><td class="num">${fmt(r.tte_ours)}</td><td class="num">${fmt(r.tte_timer)}</td><td class="num">${fmt(r.p90_ours)}</td><td class="num">${fmt(r.p90_timer)}</td></tr>`).join("")}
+        </tbody></table></div>
+        <p style="margin-top:8px">Lifeline Link is ahead on both false alarms and speed in every row except one: against a 45-minute check-in, the timer raises fewer false alarms, because it waits so long that most silences end first. It is then far slower to reach real emergencies.</p></div>` : ""}
+      ${D.seeds && D.seeds.calibration ? `<div><h3>Do the confidence levels mean anything?</h3>
+        <p style="margin-bottom:8px">Verdicts 3 minutes after the silence starts, grouped by the confidence shown to the dispatcher (all seeds pooled).</p>
+        <div class="tbl"><table><thead><tr><th>Confidence shown</th><th class="num">Verdicts</th><th class="num">Correct cause</th></tr></thead><tbody>
+        ${Object.entries(D.seeds.calibration).map(([b, d]) => `<tr><td>${b[0].toUpperCase() + b.slice(1)}</td><td class="num">${d.n}</td><td class="num">${d.n ? Math.round(100 * d.correct / d.n) + "%" : "—"}</td></tr>`).join("")}
+        </tbody></table></div></div>` : ""}
+      <div><h3>All measures (seed 42)</h3><div class="tbl"><table>
+        <thead><tr><th>Measure</th><th class="num">Lifeline Link</th><th class="num">30-min check-in</th></tr></thead><tbody>
+        <tr><td>Time to escalate, median (min)</td><td class="num">${fmt(o.time_to_escalate_min_median)}</td><td class="num">${fmt(b.time_to_escalate_min_median)}</td></tr>
+        <tr><td>Time to escalate, slowest 10% (min)</td><td class="num">${fmt(o.time_to_escalate_min_p90)}</td><td class="num">${fmt(b.time_to_escalate_min_p90)}</td></tr>
+        <tr><td>False alarms per 100 non-emergency silences</td><td class="num">${fmt(o.false_escalations_per_100_non_emergency)}</td><td class="num">${fmt(b.false_escalations_per_100_non_emergency)}</td></tr>
+        <tr><td>Emergencies missed</td><td class="num">${o.missed_emergencies} / ${o.emergencies}</td><td class="num">${b.missed_emergencies} / ${b.emergencies}</td></tr>
+        <tr><td>Cases flagged for human review at +3 min</td><td class="num">${pct(f.early_review_rate)}</td><td class="num">—</td></tr>
+        </tbody></table></div>
+        <p style="margin-top:8px">The slowest 10% are duress presses inside long blackspots: the alert can only arrive when signal returns. Some Lifeline Link alarms are ones the timer would not raise: blackspots that last longer than expected, blackspots the coverage layer doesn't know, and crews indoors for more than 15 minutes.</p></div>
+      <div><h3>By true cause</h3><div class="tbl"><table>
+        <thead><tr><th>True cause</th><th class="num">Incidents</th><th class="num">Correct at +3 min</th><th class="num">Lifeline Link escalated</th><th class="num">Check-in escalated</th></tr></thead><tbody>
+        ${Object.entries(f.by_truth).map(([k, d]) => `<tr><td>${esc(TRUTH[k] || k)}</td><td class="num">${d.n}</td><td class="num">${d.early_correct}</td><td class="num">${d.ours_escalated}</td><td class="num">${d.baseline_escalated}</td></tr>`).join("")}
+        </tbody></table></div></div>
+      ${E.variants && f.duress ? `<div><h3>Duress in a blackspot or indoors</h3>
+        <p style="margin-bottom:8px">Minutes from the duress press to escalation, over ${f.duress.n} duress incidents. The check-in timer gets duress the existing ways: the radio emergency button over GWN, or queued on the device it was pressed on until that device has signal.</p>
+        <div class="tbl"><table>
+        <thead><tr><th>Design</th><th class="num">Median</th><th class="num">Slowest 10%</th><th class="num">False alarms /100</th></tr></thead><tbody>
+        <tr class="hl"><td>Lifeline Link, all improvements</td><td class="num">${fmt(f.duress.ours_median)}</td><td class="num">${fmt(f.duress.ours_p90)}</td><td class="num">${fmt(o.false_escalations_per_100_non_emergency)}</td></tr>
+        ${[["no_relay", "Without phone-to-MDT relay"], ["no_satellite", "Without satellite text"], ["queue_only", "Queue only (no relay, no satellite)"], ["fixed_deadline", "Fixed gap length instead of exit time"], ["fixed_margin", "Exit time with a fixed 3-min margin (previous version)"], ["fixed_indoor", "Fixed 15-min indoor window (previous version)"], ["no_learning", "No learned gaps (previous version)"], ["no_signal_fade", "No phone signal-log check"], ["any_outage_explains", "Any listed outage explains a silence (previous rule)"], ["previous_version", "All of tonight's false-alarm fixes switched off"]]
+          .map(([k, l]) => { const v = E.variants[k]; return `<tr><td>${l}</td><td class="num">${fmt(v.duress.ours_median)}</td><td class="num">${fmt(v.duress.ours_p90)}</td><td class="num">${fmt(v.ours.false_escalations_per_100_non_emergency)}</td></tr>`; }).join("")}
+        <tr><td>30-min check-in timer</td><td class="num">${fmt(f.duress.base_median)}</td><td class="num">${fmt(f.duress.base_p90)}</td><td class="num">${fmt(b.false_escalations_per_100_non_emergency)}</td></tr>
+        </tbody></table></div>
+        <p style="margin-top:8px">Satellite text is assumed to take 3 minutes and needs open sky; it fails under tree cover and indoors. The relay needs a Bluetooth or Wi-Fi link from the phone to the vehicle, which thick concrete walls can block. The crew's GWN radio emergency button remains the main way to raise duress; it is a simulated input here.</p></div>` : ""}
+      <div><h3>What each Telstra API contributes</h3>
+        <p style="margin-bottom:8px">The same ${f.n} incidents, re-run with one API switched off.</p>
+        <div class="tbl"><table>
+        <thead><tr><th>Switched off</th><th class="num">Correct at +3 min</th><th class="num">Human review</th><th class="num">False alarms /100</th><th class="num">Median to escalate</th></tr></thead><tbody>
+        <tr class="hl"><td>None (all four on)</td><td class="num">${pct(f.early_accuracy)}</td><td class="num">${pct(f.early_review_rate)}</td><td class="num">${fmt(o.false_escalations_per_100_non_emergency)}</td><td class="num">${fmt(o.time_to_escalate_min_median)}</td></tr>
+        ${Object.entries(E.ablations).map(([k, a]) => `<tr><td>${names[k]}</td><td class="num">${pct(a.early_accuracy)}</td><td class="num">${pct(a.early_review_rate)}</td><td class="num">${fmt(a.ours.false_escalations_per_100_non_emergency)}</td><td class="num">${fmt(a.ours.time_to_escalate_min_median)}</td></tr>`).join("")}
+        </tbody></table></div>
+        ${E.variants && E.variants.no_loc_no_fallback ? `<p style="margin-top:8px">With an API switched off, Lifeline Link falls back on its own data: crews in the same suburb going quiet together still reveal an outage, and a frozen app goes to human review instead of an alarm. Without those fallbacks, false alarms per 100 would be ${fmt(E.variants.no_loc_no_fallback.ours.false_escalations_per_100_non_emergency)} without Loss of Connectivity and ${fmt(E.variants.no_lr_no_fallback.ours.false_escalations_per_100_non_emergency)} without Location Retrieval.</p>` : ""}
+        <p style="margin-top:8px">Location Retrieval tells a frozen app apart from a crew emergency: if the network still locates the SIM after the app goes quiet, the device is on the network. It also shows when the crew has moved since the last GPS fix.</p></div>`;
+  }
+
+  const failed = err => { $("loading").textContent = `Couldn't load the simulator runs (data.json: ${err.message}). Run "python -m lifeline.web" to rebuild them, then reload.`; };
+  // Opened straight from disk (file://), browsers block fetch() of data.json, so fall back to the same data as a script.
+  const fromScript = err => { const s = document.createElement("script"); s.src = "data.js";
+    s.onload = () => window.LIFELINE_DATA ? boot(window.LIFELINE_DATA) : failed(err); s.onerror = () => failed(err); document.head.appendChild(s); };
+  fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(boot, fromScript);
+})();
+</script>

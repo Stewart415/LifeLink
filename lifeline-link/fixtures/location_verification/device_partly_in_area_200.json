@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "body": {
+    "verificationResult": "PARTIAL",
+    "matchRate": 74,
+    "lastLocationTime": "2026-11-21T08:06:33.036Z",
+    "sandbox": "Response from sandbox mock server."
+  },
+  "captured": "2026-11-21 (TDev sandbox portal)"
+}

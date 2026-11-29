@@ -1,0 +1,2218 @@
+{
+  "full": {
+    "n": 300,
+    "by_truth": {
+      "DEAD_ZONE": {
+        "n": 76,
+        "early_correct": 74,
+        "ours_escalated": 10,
+        "baseline_escalated": 0
+      },
+      "INDOOR": {
+        "n": 37,
+        "early_correct": 37,
+        "ours_escalated": 6,
+        "baseline_escalated": 0
+      },
+      "NETWORK_OUTAGE": {
+        "n": 52,
+        "early_correct": 52,
+        "ours_escalated": 0,
+        "baseline_escalated": 35
+      },
+      "DEVICE_FAULT": {
+        "n": 20,
+        "early_correct": 20,
+        "ours_escalated": 0,
+        "baseline_escalated": 6
+      },
+      "CARRIER_FAILOVER": {
+        "n": 27,
+        "early_correct": 27,
+        "ours_escalated": 0,
+        "baseline_escalated": 0
+      },
+      "INCIDENT": {
+        "n": 29,
+        "early_correct": 23,
+        "ours_escalated": 29,
+        "baseline_escalated": 29
+      },
+      "DURESS_IN_GAP": {
+        "n": 24,
+        "early_correct": 24,
+        "ours_escalated": 24,
+        "baseline_escalated": 24
+      },
+      "DURESS_INDOOR": {
+        "n": 13,
+        "early_correct": 13,
+        "ours_escalated": 13,
+        "baseline_escalated": 13
+      },
+      "APP_FAULT": {
+        "n": 22,
+        "early_correct": 18,
+        "ours_escalated": 6,
+        "baseline_escalated": 8
+      }
+    },
+    "ours": {
+      "false_escalations_per_100_non_emergency": 9.4,
+      "missed_emergencies": 0,
+      "emergencies": 66,
+      "time_to_escalate_min_median": 1.0,
+      "time_to_escalate_min_p90": 12.5
+    },
+    "baseline": {
+      "false_escalations_per_100_non_emergency": 20.9,
+      "missed_emergencies": 0,
+      "emergencies": 66,
+      "time_to_escalate_min_median": 15.0,
+      "time_to_escalate_min_p90": 29.5
+    },
+    "early_accuracy": 0.96,
+    "early_review_rate": 0.04666666666666667,
+    "confusion": {
+      "CARRIER_FAILOVER": {
+        "device_or_bearer": 27
+      },
+      "DEAD_ZONE": {
+        "expected_quiet": 74,
+        "needs_attention": 2
+      },
+      "NETWORK_OUTAGE": {
+        "network_event": 52
+      },
+      "DEVICE_FAULT": {
+        "device_or_bearer": 20
+      },
+      "DURESS_IN_GAP": {
+        "expected_quiet": 19,
+        "urgent": 5
+      },
+      "INCIDENT": {
+        "needs_attention": 23,
+        "expected_quiet": 6
+      },
+      "INDOOR": {
+        "expected_quiet": 37
+      },
+      "DURESS_INDOOR": {
+        "urgent": 3,
+        "expected_quiet": 10
+      },
+      "APP_FAULT": {
+        "device_or_bearer": 18,
+        "review": 4
+      }
+    },
+    "calibration": {
+      "high": {
+        "n": 170,
+        "correct": 168
+      },
+      "medium": {
+        "n": 116,
+        "correct": 110
+      },
+      "low": {
+        "n": 14,
+        "correct": 10
+      }
+    },
+    "duress": {
+      "n": 37,
+      "ours_median": 0.5,
+      "ours_p90": 15.0,
+      "base_median": 0.5,
+      "base_p90": 15.0
+    }
+  },
+  "ablations": {
+    "availability": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 33,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 23.5,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 148,
+          "correct": 146
+        },
+        "medium": {
+          "n": 138,
+          "correct": 132
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "loss_of_connectivity": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 8,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 10.3,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.5,
+        "time_to_escalate_min_p90": 12.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.13333333333333333,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "needs_attention": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 167,
+          "correct": 165
+        },
+        "medium": {
+          "n": 93,
+          "correct": 83
+        },
+        "low": {
+          "n": 40,
+          "correct": 40
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "location_retrieval": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 0,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.9,
+      "early_review_rate": 0.09666666666666666,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "review": 22
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 180,
+          "correct": 178
+        },
+        "medium": {
+          "n": 91,
+          "correct": 85
+        },
+        "low": {
+          "n": 29,
+          "correct": 7
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "location_verification": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.18,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 147,
+          "correct": 145
+        },
+        "medium": {
+          "n": 99,
+          "correct": 93
+        },
+        "low": {
+          "n": 54,
+          "correct": 50
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    }
+  },
+  "variants": {
+    "no_relay": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 15.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 2,
+          "expected_quiet": 11
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 169,
+          "correct": 167
+        },
+        "medium": {
+          "n": 117,
+          "correct": 111
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "no_satellite": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 170,
+          "correct": 168
+        },
+        "medium": {
+          "n": 116,
+          "correct": 110
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "queue_only": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 15.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 2,
+          "expected_quiet": 11
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 169,
+          "correct": 167
+        },
+        "medium": {
+          "n": 117,
+          "correct": 111
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "fixed_deadline": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 11,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.8,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 170,
+          "correct": 168
+        },
+        "medium": {
+          "n": 116,
+          "correct": 110
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "fixed_margin": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 11,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.8,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 170,
+          "correct": 168
+        },
+        "medium": {
+          "n": 116,
+          "correct": 110
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "fixed_indoor": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 28,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 18.8,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 11.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.96,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 170,
+          "correct": 168
+        },
+        "medium": {
+          "n": 116,
+          "correct": 110
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 8.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "no_learning": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 73,
+          "ours_escalated": 15,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 24,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 23,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 11.5,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.9566666666666667,
+      "early_review_rate": 0.043333333333333335,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 73,
+          "needs_attention": 3
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 18,
+          "needs_attention": 1,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 24,
+          "expected_quiet": 5
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 172,
+          "correct": 169
+        },
+        "medium": {
+          "n": 115,
+          "correct": 109
+        },
+        "low": {
+          "n": 13,
+          "correct": 9
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 10.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "no_signal_fade": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 63,
+          "ours_escalated": 13,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 27,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 10.7,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 10.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.9366666666666666,
+      "early_review_rate": 0.04,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 63,
+          "needs_attention": 13
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 27,
+          "expected_quiet": 2
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 183,
+          "correct": 172
+        },
+        "medium": {
+          "n": 105,
+          "correct": 101
+        },
+        "low": {
+          "n": 12,
+          "correct": 8
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "any_outage_explains": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 21,
+          "ours_escalated": 27,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 9.4,
+        "missed_emergencies": 2,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 15.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.9533333333333334,
+      "early_review_rate": 0.04666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 21,
+          "network_event": 2,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 170,
+          "correct": 166
+        },
+        "medium": {
+          "n": 116,
+          "correct": 110
+        },
+        "low": {
+          "n": 14,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "previous_version": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 56,
+          "ours_escalated": 21,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 28,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 27,
+          "ours_escalated": 27,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 19,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 6,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 23.5,
+        "missed_emergencies": 2,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 1.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.8966666666666666,
+      "early_review_rate": 0.03666666666666667,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 56,
+          "needs_attention": 20
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 14,
+          "needs_attention": 5,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 27,
+          "network_event": 2
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "review": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 196,
+          "correct": 172
+        },
+        "medium": {
+          "n": 93,
+          "correct": 90
+        },
+        "low": {
+          "n": 11,
+          "correct": 7
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 3.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "no_loc_no_fallback": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 22,
+          "ours_escalated": 32,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 18,
+          "ours_escalated": 8,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 23.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.5,
+        "time_to_escalate_min_p90": 12.0
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.86,
+      "early_review_rate": 0.03333333333333333,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 22,
+          "needs_attention": 30
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "device_or_bearer": 18,
+          "needs_attention": 4
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 196,
+          "correct": 165
+        },
+        "medium": {
+          "n": 94,
+          "correct": 83
+        },
+        "low": {
+          "n": 10,
+          "correct": 10
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    },
+    "no_lr_no_fallback": {
+      "n": 300,
+      "by_truth": {
+        "DEAD_ZONE": {
+          "n": 76,
+          "early_correct": 74,
+          "ours_escalated": 10,
+          "baseline_escalated": 0
+        },
+        "INDOOR": {
+          "n": 37,
+          "early_correct": 37,
+          "ours_escalated": 6,
+          "baseline_escalated": 0
+        },
+        "NETWORK_OUTAGE": {
+          "n": 52,
+          "early_correct": 52,
+          "ours_escalated": 0,
+          "baseline_escalated": 35
+        },
+        "DEVICE_FAULT": {
+          "n": 20,
+          "early_correct": 20,
+          "ours_escalated": 0,
+          "baseline_escalated": 6
+        },
+        "CARRIER_FAILOVER": {
+          "n": 27,
+          "early_correct": 27,
+          "ours_escalated": 0,
+          "baseline_escalated": 0
+        },
+        "INCIDENT": {
+          "n": 29,
+          "early_correct": 23,
+          "ours_escalated": 29,
+          "baseline_escalated": 29
+        },
+        "DURESS_IN_GAP": {
+          "n": 24,
+          "early_correct": 24,
+          "ours_escalated": 24,
+          "baseline_escalated": 24
+        },
+        "DURESS_INDOOR": {
+          "n": 13,
+          "early_correct": 13,
+          "ours_escalated": 13,
+          "baseline_escalated": 13
+        },
+        "APP_FAULT": {
+          "n": 22,
+          "early_correct": 0,
+          "ours_escalated": 22,
+          "baseline_escalated": 8
+        }
+      },
+      "ours": {
+        "false_escalations_per_100_non_emergency": 16.2,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 1.0,
+        "time_to_escalate_min_p90": 12.5
+      },
+      "baseline": {
+        "false_escalations_per_100_non_emergency": 20.9,
+        "missed_emergencies": 0,
+        "emergencies": 66,
+        "time_to_escalate_min_median": 15.0,
+        "time_to_escalate_min_p90": 29.5
+      },
+      "early_accuracy": 0.9,
+      "early_review_rate": 0.023333333333333334,
+      "confusion": {
+        "CARRIER_FAILOVER": {
+          "device_or_bearer": 27
+        },
+        "DEAD_ZONE": {
+          "expected_quiet": 74,
+          "needs_attention": 2
+        },
+        "NETWORK_OUTAGE": {
+          "network_event": 52
+        },
+        "DEVICE_FAULT": {
+          "device_or_bearer": 20
+        },
+        "DURESS_IN_GAP": {
+          "expected_quiet": 19,
+          "urgent": 5
+        },
+        "INCIDENT": {
+          "needs_attention": 23,
+          "expected_quiet": 6
+        },
+        "INDOOR": {
+          "expected_quiet": 37
+        },
+        "DURESS_INDOOR": {
+          "urgent": 3,
+          "expected_quiet": 10
+        },
+        "APP_FAULT": {
+          "needs_attention": 22
+        }
+      },
+      "calibration": {
+        "high": {
+          "n": 202,
+          "correct": 178
+        },
+        "medium": {
+          "n": 91,
+          "correct": 85
+        },
+        "low": {
+          "n": 7,
+          "correct": 7
+        }
+      },
+      "duress": {
+        "n": 37,
+        "ours_median": 0.5,
+        "ours_p90": 15.0,
+        "base_median": 0.5,
+        "base_p90": 15.0
+      }
+    }
+  }
+}

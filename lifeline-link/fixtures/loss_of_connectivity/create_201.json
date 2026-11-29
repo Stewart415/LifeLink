@@ -1,0 +1,24 @@
+{
+  "status": 201,
+  "body": {
+    "correlation-id": "00000201-0000-4000-8000-000000000000",
+    "status": 201,
+    "timeStamp": 1795245726276,
+    "message": "successful",
+    "subscriptions": [
+      {
+        "subscriptionId": "00000000-0000-4000-8000-061412345678",
+        "msisdn": "61412345678",
+        "status": 201,
+        "notificationDestination": "https://example.com/notifications"
+      },
+      {
+        "subscriptionId": "00000000-0000-4000-8000-061912345678",
+        "msisdn": "61912345678",
+        "status": 201,
+        "notificationDestination": "https://example.com/notifications"
+      }
+    ]
+  },
+  "captured": "2026-11-21 (TDev sandbox portal)"
+}

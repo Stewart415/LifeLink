@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "correlation-id": "f7c94213-36df-44cc-935f-025bb52cad42",
+    "status": 200,
+    "timestamp": 1795246064452,
+    "past": [],
+    "near_future": [],
+    "far_future": [],
+    "current": []
+  },
+  "captured": "2026-11-21 (TDev sandbox portal)",
+  "note": "Captured under the Planned scenario with an unrecognised location: identical to 'no records'. Recapture with the NO RECORDS scenario."
+}

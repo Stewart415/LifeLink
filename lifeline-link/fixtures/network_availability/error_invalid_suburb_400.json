@@ -1,0 +1,18 @@
+{
+  "status": 400,
+  "body": {
+    "errors": [
+      {
+        "code": "INVALID_ARGUMENT",
+        "issue": "Parameter 'suburb' must be url encoded. Its value may not contain reserved characters.",
+        "suggested_action": "Review the request parameters and retry with supported values.",
+        "field": "",
+        "value": "",
+        "location": "query",
+        "link": "https://api.example.com/docs/errors#INVALID_ARGUMENT"
+      }
+    ]
+  },
+  "captured": "2026-11-21 (TDev sandbox portal)",
+  "note": "HTTP status not captured; 400 assumed."
+}

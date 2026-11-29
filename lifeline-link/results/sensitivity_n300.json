@@ -1,0 +1,127 @@
+{
+  "runs": 300,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "rows": [
+    {
+      "group": "Baseline assumptions",
+      "setting": "30-min timer, 80% fade in, 3-min satellite, on-scene as assumed",
+      "fa_ours": 9.766666666666667,
+      "fa_timer": 19.53333333333333,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Check-in timer",
+      "setting": "20 min",
+      "fa_ours": 9.766666666666667,
+      "fa_timer": 38.5,
+      "tte_ours": 1.0,
+      "tte_timer": 12.666666666666666,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 19.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Check-in timer",
+      "setting": "45 min",
+      "fa_ours": 9.766666666666667,
+      "fa_timer": 6.1000000000000005,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 44.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": false
+    },
+    {
+      "group": "Blackspots that fade in",
+      "setting": "60%",
+      "fa_ours": 10.066666666666668,
+      "fa_timer": 19.53333333333333,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Blackspots that fade in",
+      "setting": "95%",
+      "fa_ours": 9.633333333333333,
+      "fa_timer": 19.53333333333333,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Satellite text delay",
+      "setting": "1 min",
+      "fa_ours": 9.766666666666667,
+      "fa_timer": 19.53333333333333,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Satellite text delay",
+      "setting": "6 min",
+      "fa_ours": 9.766666666666667,
+      "fa_timer": 19.53333333333333,
+      "tte_ours": 1.0,
+      "tte_timer": 13.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Real on-scene times",
+      "setting": "25% shorter",
+      "fa_ours": 5.533333333333334,
+      "fa_timer": 19.566666666666666,
+      "tte_ours": 1.0,
+      "tte_timer": 10.0,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    },
+    {
+      "group": "Real on-scene times",
+      "setting": "25% longer",
+      "fa_ours": 13.4,
+      "fa_timer": 19.833333333333332,
+      "tte_ours": 1.0,
+      "tte_timer": 16.166666666666668,
+      "p90_ours": 13.333333333333334,
+      "p90_timer": 29.5,
+      "missed_ours": 0,
+      "missed_timer": 0,
+      "ahead": true
+    }
+  ]
+}
