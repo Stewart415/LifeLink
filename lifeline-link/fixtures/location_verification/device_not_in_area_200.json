@@ -1,9 +1,0 @@
-{
-  "status": 200,
-  "body": {
-    "verificationResult": "FALSE",
-    "lastLocationTime": "2026-11-21T08:06:43.263Z",
-    "sandbox": "Response from sandbox mock server."
-  },
-  "captured": "2026-11-21 (TDev sandbox portal)"
-}
