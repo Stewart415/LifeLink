@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "body": {
+    "correlation-id": "f7c94213-36df-44cc-935f-025bb52cad42",
+    "status": 200,
+    "timestamp": 1795246437347,
+    "past": [],
+    "near_future": [
+      {
+        "state": "NSW",
+        "suburb": "Penrith",
+        "postcode": "2750",
+        "start_timestamp": "2026-11-26 14:15:06 Australia/Sydney",
+        "end_timestamp": "2026-11-26 17:56:51 Australia/Sydney",
+        "root_cause": "Planned Maintenance",
+        "duration": 13305,
+        "description": "Planned Maintenance. Customers may experience difficulties making and receiving calls or using data via their mobile service.",
+        "is_planned": true,
+        "technology": "5G"
+      }
+    ],
+    "far_future": [
+      {
+        "state": "NSW",
+        "suburb": "Penrith",
+        "postcode": "2750",
+        "start_timestamp": "2027-01-10 05:25:27 Australia/Sydney",
+        "end_timestamp": "2027-01-10 10:30:20 Australia/Sydney",
+        "root_cause": "Planned Maintenance",
+        "duration": 18293,
+        "description": "Planned Maintenance. Customers may experience difficulties making and receiving calls or using data via their mobile service.",
+        "is_planned": true,
+        "technology": "4G"
+      }
+    ],
+    "current": []
+  },
+  "captured": "2026-11-21 (TDev sandbox portal)",
+  "note": "Scenario: PLANNED NETWORK AVAILABILITY ISSUE PRESENT, inputs Penrith/NSW/2750. Dates look relative to request time."
+}
